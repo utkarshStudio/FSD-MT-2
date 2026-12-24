@@ -5,10 +5,8 @@ const app = express();
 const PORT = 3000;
 const MONGO_URL = 'mongodb://127.0.0.1:27017/studentDB';
 
-// Middleware to read JSON request bodies.
 app.use(express.json());
 
-// Mongoose schema and model. Mongoose maps Student to the students collection.
 const studentSchema = new mongoose.Schema(
   {
     name: { type: String, required: [true, 'Name is required'], trim: true },
@@ -21,7 +19,6 @@ const studentSchema = new mongoose.Schema(
 
 const Student = mongoose.model('Student', studentSchema, 'students');
 
-// API landing page for the browser root URL.
 app.get('/', (req, res) => {
   res.type('html').send(`
     <!doctype html>
@@ -47,7 +44,6 @@ app.get('/', (req, res) => {
   `);
 });
 
-// Check that the request body is a non-empty JSON object.
 function validateBody(req, res, next) {
   if (!req.body || typeof req.body !== 'object' || Array.isArray(req.body)) {
     return res.status(400).json({ message: 'Request body must be a JSON object.' });
