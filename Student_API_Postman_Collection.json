@@ -1,0 +1,84 @@
+{
+  "info": {
+    "name": "FSD MT-2 Set A - Student API",
+    "description": "CRUD and negative-test requests for the Set A practical.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:3000" },
+    { "key": "studentId", "value": "REPLACE_WITH_CREATED_STUDENT_ID" },
+    { "key": "missingId", "value": "64b000000000000000000001" }
+  ],
+  "item": [
+    {
+      "name": "1 - Create student (Aarav)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"name\": \"Aarav Sharma\",\n  \"age\": 20,\n  \"course\": \"B.Tech\",\n  \"branch\": \"CSE\"\n}", "options": { "raw": { "language": "json" } } },
+        "url": "{{baseUrl}}/students"
+      }
+    },
+    {
+      "name": "2 - Create student (Diya)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"name\": \"Diya Verma\",\n  \"age\": 19,\n  \"course\": \"B.Tech\",\n  \"branch\": \"IT\"\n}", "options": { "raw": { "language": "json" } } },
+        "url": "{{baseUrl}}/students"
+      }
+    },
+    {
+      "name": "3 - Create student (Rohan)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"name\": \"Rohan Singh\",\n  \"age\": 21,\n  \"course\": \"B.Tech\",\n  \"branch\": \"ECE\"\n}", "options": { "raw": { "language": "json" } } },
+        "url": "{{baseUrl}}/students"
+      }
+    },
+    {
+      "name": "4 - Get all students",
+      "request": { "method": "GET", "url": "{{baseUrl}}/students" }
+    },
+    {
+      "name": "5 - Update student by ID",
+      "request": {
+        "method": "PUT",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"age\": 21,\n  \"branch\": \"CSE-AI\"\n}", "options": { "raw": { "language": "json" } } },
+        "url": "{{baseUrl}}/students/{{studentId}}"
+      }
+    },
+    {
+      "name": "6 - Delete student by ID",
+      "request": { "method": "DELETE", "url": "{{baseUrl}}/students/{{studentId}}" }
+    },
+    {
+      "name": "7 - Update invalid ID (expect 400)",
+      "request": {
+        "method": "PUT",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"branch\": \"CSE-AI\"\n}", "options": { "raw": { "language": "json" } } },
+        "url": "{{baseUrl}}/students/not-an-object-id"
+      }
+    },
+    {
+      "name": "8 - Delete invalid ID (expect 400)",
+      "request": { "method": "DELETE", "url": "{{baseUrl}}/students/not-an-object-id" }
+    },
+    {
+      "name": "9 - Update non-existing ID (expect 404)",
+      "request": {
+        "method": "PUT",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"branch\": \"CSE-AI\"\n}", "options": { "raw": { "language": "json" } } },
+        "url": "{{baseUrl}}/students/{{missingId}}"
+      }
+    },
+    {
+      "name": "10 - Delete non-existing ID (expect 404)",
+      "request": { "method": "DELETE", "url": "{{baseUrl}}/students/{{missingId}}" }
+    }
+  ]
+}
