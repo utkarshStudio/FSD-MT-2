@@ -1,4 +1,4 @@
-# Student Record Management API — Set A
+# Student Record Management API - Set A
 
 **FSD Workshop-1 | MT-2 Practical Assessment | Express.js and MongoDB**
 
